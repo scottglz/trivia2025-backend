@@ -212,10 +212,14 @@ router.post('/comments/add', userRequired, async function(request: RequestFor<an
 */
 
 function messageSlack(message: string) {
+   if (!config.SLACKHOOK_URL) {
+      console.log(`Slack (no SLACKHOOK_URL set): ${message}`);
+      return;
+   }
    const data = {
       text: message
    };
-   axios.post(config.SLACKHOOK_URL, data);
+   axios.post(config.SLACKHOOK_URL, data).catch((err) => console.error('Posting to Slack failed:', err.message));
 }
 
 
