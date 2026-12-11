@@ -22,6 +22,9 @@ export const config = {
    production: true,
    pgOptions: pgOptions,
    baseUrl: env('BASE_URL'),
+   // Origin of the frontend when it is served from a different host than this API, e.g.
+   // https://trivia.thatpagethere.com. Leave unset when frontend and API share one origin.
+   frontendUrl: env('FRONTEND_URL', '').replace(/\/+$/, ''),
    storage: new CachingStorage(new PgStorage(pgOptions)),
    port: +env('PORT', '3333'),
    mailgun: {

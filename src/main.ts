@@ -6,10 +6,12 @@ import express from 'express';
 import { Server }  from 'http';
 import RestError from './app/resterror';
 import nocache from 'nocache';
+import { crossOrigin } from './app/crossorigin';
 
 const app = express();
 const http = new Server(app);
 
+app.use(crossOrigin(config.frontendUrl, config.baseUrl));
 app.use(nocache());
 
 app.use(authrouter);

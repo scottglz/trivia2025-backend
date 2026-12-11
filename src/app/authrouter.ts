@@ -31,7 +31,7 @@ function afterUserAuthenticated(userid: number, res: Response) {
    };
    const webToken = jwt.sign(webTokenPayload, JWT_SECRET, {expiresIn: '365d'});
    res.cookie(JWT_COOKIE, webToken, {httpOnly: true, sameSite: true, maxAge: 1000*60*60*24*30});
-   res.redirect('/');
+   res.redirect(config.frontendUrl || '/');
 }
 
 function verifyJwt(webTokenEncoded: string, secret: string) {
