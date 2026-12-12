@@ -6,7 +6,7 @@
     "clean": "rimraf dist",
     "prebuild": "npm run clean",
     "build": "tsc",
-    "start": "node dist/main.js"
+    "start": "node --env-file-if-exists=.env dist/main.js"
   },
   "author": "scott.glazer@igrafx.com",
   "license": "MIT",
@@ -14,25 +14,24 @@
   "dependencies": {
     "@scottglz/trivia2025-shared": "^1.0.3",
     "axios": "^1.7.9",
-    "better-sse": "^0.14.1",
+    "better-sse": "^0.16.1",
     "cookie-parser": "^1.4.7",
-    "dotenv": "^16.4.7",
     "express": "^5.3.0",
     "gravatar": "^1.8.2",
     "jsonwebtoken": "^9.0.2",
-    "mailgun.js": "^11.1.0",
+    "mailgun.js": "^14.1.1",
     "nocache": "^4.0.0",
     "pg": "^8.13.3"
   },
   "devDependencies": {
-    "@tsconfig/node20": "^20.1.4",
+    "@tsconfig/node24": "^24.0.6",
     "@types/cookie-parser": "^1.4.8",
     "@types/express": "^5.0.6",
     "@types/gravatar": "^1.8.6",
     "@types/jsonwebtoken": "^9.0.8",
     "@types/pg": "^8.11.11",
     "rimraf": "^6.0.1",
-    "typescript": "^5.7.3"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=24"

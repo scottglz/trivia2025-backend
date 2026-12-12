@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import { config } from './app/config';
 import router from './app/restrouter';
 import authrouter from './app/authrouter';
