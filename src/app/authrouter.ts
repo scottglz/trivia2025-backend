@@ -62,8 +62,7 @@ router.use(async function(req: RequestPlus, _res: Response, next: NextFunction) 
       const userid = jwt.userid;
       const user = (await storage.getUsers()).find(matchesUserId(userid));
       if (!user) {
-         console.log('unknown user');
-         console.log(JSON.stringify(await storage.getUsers()));
+         console.log(`Login token for unknown user id ${userid}`);
          throw new RestError(401, 'Unknown User');
       }
       req.user = user;
