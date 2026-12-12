@@ -1,5 +1,4 @@
-import { json, Request, Response, urlencoded } from 'express';
-import routerMaker from 'express-promise-router';
+import { json, NextFunction, Request, Response, Router, urlencoded } from 'express';
 import axios from 'axios';
 import { createSession, Session } from 'better-sse';
 import { config } from './config';
@@ -23,7 +22,7 @@ import {
 } from '@scottglz/trivia2025-shared';
 import { TriviaStorage } from './storage';
 
-const router = routerMaker();
+const router = Router();
 const storage = config.storage as TriviaStorage;
 
 const MILLIS_IN_HOUR = 60 * 60 * 1000;
@@ -179,13 +178,11 @@ router.post('/question/details', userRequired, async function(request: RequestFo
    response.json({question, users, comments});
 });
 
-function userRequired(request: RequestFor<unknown>) {
+function userRequired(request: RequestFor<unknown>, _response: Response, next: NextFunction) {
    if (!request.user) {
       throw new RestError(401, 'User Required');
    }
-   else {
-      return Promise.resolve('next');
-   }
+   next();
 }
 
 interface RequestFor<T> extends Request {

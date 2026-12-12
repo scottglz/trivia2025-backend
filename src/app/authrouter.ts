@@ -1,5 +1,4 @@
-import { json, Response, Request } from 'express';
-import routerMaker from 'express-promise-router';
+import { json, Response, Request, NextFunction, Router } from 'express';
 import axios from 'axios';
 import { config } from './config';
 import * as jwt from 'jsonwebtoken';
@@ -13,7 +12,7 @@ import { TriviaStorage } from './storage';
 
 const JWT_SECRET = config.JWT_SECRET;
 
-const router = routerMaker();
+const router = Router();
 const storage = config.storage as TriviaStorage;
 const mailgunApp = new Mailgun(FormData);
 
@@ -56,8 +55,7 @@ interface RequestPlus extends Request {
    user?: userFull
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-router.use(async function(req: RequestPlus, _res) {
+router.use(async function(req: RequestPlus, _res: Response, next: NextFunction) {
    const jwtCookieVal = req.cookies[JWT_COOKIE];
    if (jwtCookieVal) {
       const jwt = await verifyJwt(jwtCookieVal, JWT_SECRET);
@@ -70,7 +68,7 @@ router.use(async function(req: RequestPlus, _res) {
       }
       req.user = user;
    }
-   return Promise.resolve('next');
+   next();
 });
 
 router.post('/api/logout', async function(req, res) {
@@ -110,8 +108,13 @@ This link is only valid for five minutes from when this message was sent.
 
 
 
-router.get('/api/magiclink/:token([0-9a-fA-F]+)', async function(request, response) {
+router.get('/api/magiclink/:token', async function(request, response, next) {
    const token = request.params.token;
+   if (!/^[0-9a-fA-F]+$/.test(token)) {
+      // Not a magic link token: fall through to the 404 handler, as the old route pattern did
+      next();
+      return;
+   }
    const tokenRecord = loginTokens.checkToken(token);
    if (tokenRecord) {
        // Get our userid from that slack info, like slackresponse.user.email

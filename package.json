@@ -6,7 +6,6 @@
     "clean": "rimraf dist",
     "prebuild": "npm run clean",
     "build": "tsc",
-    "prestart": "npm run build",
     "start": "node dist/main.js"
   },
   "author": "scott.glazer@igrafx.com",
@@ -18,8 +17,7 @@
     "better-sse": "^0.14.1",
     "cookie-parser": "^1.4.7",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "express-promise-router": "^4.1.1",
+    "express": "^5.3.0",
     "gravatar": "^1.8.2",
     "jsonwebtoken": "^9.0.2",
     "mailgun.js": "^11.1.0",
@@ -29,6 +27,7 @@
   "devDependencies": {
     "@tsconfig/node20": "^20.1.4",
     "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.6",
     "@types/gravatar": "^1.8.6",
     "@types/jsonwebtoken": "^9.0.8",
     "@types/pg": "^8.11.11",
